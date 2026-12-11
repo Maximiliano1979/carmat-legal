@@ -576,3 +576,103 @@ a:hover {
     transition: none;
   }
 }
+
+/* ---------- Página puente del email (abrir/) ---------- */
+.puente {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.puente-tarjeta {
+  width: 100%;
+  max-width: 440px;
+  background: var(--superficie);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(23, 33, 27, 0.1);
+}
+
+.puente-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--verde);
+  color: #ffffff;
+  padding: 24px 22px 20px;
+}
+
+.puente-cabecera img {
+  border-radius: 16px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22);
+}
+
+.puente-cabecera span {
+  font-family: var(--titulos);
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.puente-cabecera h1 {
+  margin: 2px 0 0;
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.toldo-chico {
+  height: 36px;
+}
+
+.toldo-chico::before {
+  display: none;
+}
+
+.toldo-chico::after {
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--terracota) 0 32px,
+    #ffffff 32px 64px
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% 14px no-repeat,
+    radial-gradient(circle 16px at 16px 14px, #000 98%, transparent 100%) 0 0 /
+      32px 100% repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% 14px no-repeat,
+    radial-gradient(circle 16px at 16px 14px, #000 98%, transparent 100%) 0 0 /
+      32px 100% repeat-x;
+}
+
+.puente-cuerpo {
+  padding: 12px 22px 24px;
+}
+
+.puente-cuerpo p {
+  margin: 0 0 16px;
+}
+
+.boton-ancho {
+  display: flex;
+  width: 100%;
+  font-size: 15px;
+}
+
+.puente-aviso {
+  margin-top: 16px !important;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fbe9e2;
+  color: var(--terracota-oscuro);
+  font-size: 14px;
+}
+
+.puente-nota {
+  margin: 16px 0 0 !important;
+  color: var(--texto-secundario);
+  font-size: 13px;
+}

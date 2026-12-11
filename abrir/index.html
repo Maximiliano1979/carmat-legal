@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es-AR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Abrir el pedido · CarMat</title>
+  <meta name="theme-color" content="#1F5C3F" />
+  <link rel="icon" href="../simbolo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="../estilos.css" />
+</head>
+
+<body class="puente">
+  <main class="puente-tarjeta">
+    <div class="puente-cabecera">
+      <img src="../simbolo.svg" alt="" width="56" height="56" />
+      <div>
+        <span>CarMat</span>
+        <h1>Abrir el pedido</h1>
+      </div>
+    </div>
+    <div class="toldo toldo-chico" aria-hidden="true"></div>
+
+    <div class="puente-cuerpo">
+      <!-- Con un pedido válido -->
+      <div id="con-pedido" hidden>
+        <p>Tocá el botón para ver el pedido en la app CarMat.</p>
+        <a id="boton" class="boton boton-ancho" href="#">Abrir el pedido en la app</a>
+        <p id="sin-app" class="puente-aviso" hidden>
+          No encontramos la app CarMat en este celular. Instalala e ingresá con tu cuenta para
+          ver el pedido.
+        </p>
+        <p class="puente-nota">
+          Se abre en el celular donde tenés la app CarMat con tu cuenta de administrador. Si
+          solo recibís los emails, el resumen del pedido ya está en el email.
+        </p>
+      </div>
+
+      <!-- Enlace roto o incompleto -->
+      <div id="sin-pedido" hidden>
+        <p>Este enlace no es válido. Abrí el pedido desde el email de CarMat.</p>
+      </div>
+
+      <noscript>
+        <p>Para abrir el pedido, activá JavaScript en el navegador.</p>
+      </noscript>
+    </div>
+  </main>
+
+  <script>
+    // E18-T13 (D92): abre la app en el pedido del email. Solo acepta un id de pedido y una
+    // de las tres apps conocidas, así el enlace no se puede usar para abrir otra cosa.
+    (function () {
+      var APPS = {
+        dev: { esquema: 'carmat-dev', paquete: 'com.carmat.pedidos.dev' },
+        prueba: { esquema: 'carmat-prueba', paquete: 'com.carmat.pedidos.prueba' },
+        produccion: { esquema: 'carmat', paquete: 'com.carmat.pedidos' },
+      };
+      var parametros = new URLSearchParams(location.search);
+      var pedido = (parametros.get('pedido') || '').toLowerCase();
+      var app = APPS[parametros.get('app') || 'produccion'];
+      var esUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(pedido);
+
+      if (!app || !esUuid) {
+        document.getElementById('sin-pedido').hidden = false;
+        return;
+      }
+
+      var ruta = 'pedidos/' + pedido;
+      var enlace;
+      if (/android/i.test(navigator.userAgent)) {
+        // Si la app no está, Android vuelve a esta página con sin_app=1
+        var vuelta = new URL(location.href);
+        vuelta.searchParams.set('sin_app', '1');
+        enlace =
+          'intent://' + ruta + '#Intent;scheme=' + app.esquema + ';package=' + app.paquete +
+          ';S.browser_fallback_url=' + encodeURIComponent(vuelta.href) + ';end';
+      } else {
+        enlace = app.esquema + '://' + ruta;
+      }
+
+      document.getElementById('boton').href = enlace;
+      document.getElementById('sin-app').hidden = parametros.get('sin_app') !== '1';
+      document.getElementById('con-pedido').hidden = false;
+    })();
+  </script>
+</body>
+
+</html>
