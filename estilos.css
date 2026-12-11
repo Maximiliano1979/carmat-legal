@@ -1,0 +1,578 @@
+/* Páginas públicas de CarMat. Colores y letras de la app (movil/src/tema y docs/diseno). */
+:root {
+  --verde: #1f5c3f;
+  --verde-oscuro: #163f2c;
+  --verde-claro: #e3efe6;
+  --circulo: #24694a;
+  --circulo-claro: #2a7553;
+  --terracota: #c2441e;
+  --terracota-oscuro: #8e3216;
+  --ocre-claro: #f6ebd9;
+  --ocre: #7a4e0e;
+  --texto: #17211b;
+  --texto-secundario: #5b665f;
+  --texto-sobre-verde: #d4e6da;
+  --fondo: #f5f6f2;
+  --superficie: #ffffff;
+  --borde: #eceee9;
+  --tinta: #17211b;
+  --cuerpo:
+    Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --titulos:
+    "Bricolage Grotesque", Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    Arial, sans-serif;
+  --ancho: 1040px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--cuerpo);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--verde);
+  font-weight: 600;
+}
+
+a:hover {
+  color: var(--verde-oscuro);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(194, 68, 30, 0.55);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.contenedor {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Portada verde, como la Bienvenida de la app ---------- */
+.portada {
+  position: relative;
+  overflow: hidden;
+  background: var(--verde);
+  color: #ffffff;
+  padding: 44px 0 64px;
+}
+
+.portada::before,
+.portada::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.portada::before {
+  width: 520px;
+  height: 520px;
+  right: -200px;
+  top: 120px;
+  background: var(--circulo);
+}
+
+.portada::after {
+  width: 260px;
+  height: 260px;
+  right: -70px;
+  top: 250px;
+  background: var(--circulo-claro);
+}
+
+.portada .contenedor {
+  position: relative;
+  z-index: 1;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.marca:hover {
+  color: #ffffff;
+}
+
+.marca img {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22);
+}
+
+.marca span {
+  font-family: var(--titulos);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: -0.5px;
+}
+
+.portada-grilla {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--terracota);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.nombre {
+  display: flex;
+  align-items: center;
+  gap: 0.18em;
+  margin: 0 0 28px;
+  font-family: var(--titulos);
+  font-weight: 800;
+  font-size: clamp(56px, 10vw, 100px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.nombre img {
+  width: 0.82em;
+  height: 0.82em;
+  border-radius: 0.22em;
+  box-shadow:
+    0 12px 30px rgba(8, 30, 20, 0.35),
+    0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+.portada .lema {
+  margin: 28px 0 16px;
+  max-width: none;
+  color: #ffffff;
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.6px;
+}
+
+.lema em {
+  font-style: normal;
+  color: #f6c7b4;
+}
+
+.portada p {
+  margin: 0;
+  max-width: 440px;
+  color: var(--texto-sobre-verde);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.direccion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 32px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.direccion:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Las tres tarjetas de la Bienvenida */
+.vitrina {
+  position: relative;
+  width: 300px;
+  height: 220px;
+  margin: 0 auto;
+}
+
+.vitrina div {
+  position: absolute;
+  width: 118px;
+  height: 132px;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  animation: flotar 6s ease-in-out infinite;
+}
+
+.vitrina svg {
+  width: 44px;
+  height: 44px;
+}
+
+.vitrina .bebidas {
+  left: 0;
+  top: 30px;
+  background: #e2f0f0;
+  color: #1d6466;
+  --giro: -8deg;
+}
+
+.vitrina .fiambreria {
+  left: 92px;
+  top: 0;
+  background: #ffffff;
+  color: var(--terracota-oscuro);
+  box-shadow: 0 18px 40px rgba(8, 30, 20, 0.28);
+  --giro: 0deg;
+  animation-delay: -2s;
+}
+
+.vitrina .almacen {
+  left: 184px;
+  top: 44px;
+  background: var(--ocre-claro);
+  color: var(--ocre);
+  --giro: 7deg;
+  animation-delay: -4s;
+}
+
+@keyframes flotar {
+  0%,
+  100% {
+    transform: rotate(var(--giro)) translateY(0);
+  }
+  50% {
+    transform: rotate(var(--giro)) translateY(-8px);
+  }
+}
+
+/* El toldo a rayas del logo, colgando de la portada */
+.toldo {
+  position: relative;
+  height: 52px;
+  margin-top: -1px;
+}
+
+.toldo::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  background: var(--verde-oscuro);
+}
+
+.toldo::after {
+  content: "";
+  position: absolute;
+  inset: 8px 0 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--terracota) 0 48px,
+    #ffffff 48px 96px
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% 20px no-repeat,
+    radial-gradient(circle 24px at 24px 20px, #000 98%, transparent 100%) 0 0 /
+      48px 100% repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% 20px no-repeat,
+    radial-gradient(circle 24px at 24px 20px, #000 98%, transparent 100%) 0 0 /
+      48px 100% repeat-x;
+  filter: drop-shadow(0 4px 4px rgba(23, 33, 27, 0.2));
+}
+
+/* ---------- Secciones ---------- */
+.seccion {
+  padding: 48px 0 8px;
+}
+
+.seccion h2 {
+  margin: 0 0 6px;
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 36px);
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+}
+
+.bajada {
+  margin: 0 0 24px;
+  color: var(--texto-secundario);
+  font-size: 17px;
+}
+
+.pasos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  counter-reset: paso;
+}
+
+.pasos li {
+  position: relative;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+  padding: 22px 20px 20px;
+  counter-increment: paso;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pasos li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(23, 33, 27, 0.08);
+}
+
+.pasos li::after {
+  content: counter(paso);
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  font-family: var(--titulos);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--borde);
+}
+
+.icono {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.icono svg {
+  width: 26px;
+  height: 26px;
+}
+
+.icono.verde {
+  background: var(--verde-claro);
+  color: var(--verde);
+}
+
+.icono.terracota {
+  background: #fbe9e2;
+  color: var(--terracota);
+}
+
+.icono.ocre {
+  background: var(--ocre-claro);
+  color: var(--ocre);
+}
+
+.icono.azul {
+  background: #e4ecf5;
+  color: #2b5a8a;
+}
+
+.pasos h3 {
+  margin: 0 0 4px;
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: 19px;
+}
+
+.pasos p {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 15px;
+}
+
+/* Franja oscura del pago */
+.pago {
+  margin-top: 16px;
+  display: grid;
+  gap: 16px;
+  align-items: center;
+  background: var(--tinta);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 24px;
+}
+
+.pago h3 {
+  margin: 0 0 4px;
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.pago p {
+  margin: 0;
+  color: #c3ccc6;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips span {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Visitanos */
+.visita {
+  display: grid;
+  gap: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+  padding: 24px;
+}
+
+.dato {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.dato .icono {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  margin: 0;
+}
+
+.dato .icono svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dato small {
+  display: block;
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+.dato strong,
+.dato a {
+  font-size: 16px;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 14px;
+  background: var(--verde);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  justify-self: start;
+}
+
+.boton:hover {
+  background: var(--verde-oscuro);
+  color: #ffffff;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  margin-top: 56px;
+  background: var(--tinta);
+  color: #c3ccc6;
+  padding: 32px 0;
+  font-size: 14px;
+}
+
+.pie .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pie .marca span {
+  font-size: 20px;
+}
+
+.pie .marca img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+/* ---------- Pantallas anchas ---------- */
+@media (min-width: 760px) {
+  .portada {
+    padding: 56px 0 88px;
+  }
+
+  .portada-grilla {
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  .vitrina {
+    transform: scale(1.2);
+  }
+
+  .pasos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .pago {
+    grid-template-columns: 1fr auto;
+    padding: 28px 32px;
+  }
+
+  .visita {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitrina div {
+    animation: none;
+    transform: rotate(var(--giro));
+  }
+
+  .pasos li {
+    transition: none;
+  }
+}
