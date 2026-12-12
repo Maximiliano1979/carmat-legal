@@ -21,7 +21,7 @@
   --titulos:
     "Bricolage Grotesque", Inter, system-ui, -apple-system, "Segoe UI", Roboto,
     Arial, sans-serif;
-  --ancho: 1040px;
+  --ancho: 1200px;
 }
 
 * {
@@ -203,6 +203,31 @@ a:hover {
 .direccion:hover {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.08);
+}
+
+/* Botón de arrepentimiento en la portada (Res. 424/2020). Con .portada, para ganarle a «.portada p» */
+.portada .arrepentimiento-inicio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 340px;
+  margin-top: 28px;
+  padding: 14px 18px 8px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--texto-sobre-verde);
+  font-size: 15px;
+}
+
+.arrepentimiento-inicio a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Las tres tarjetas de la Bienvenida */
@@ -537,10 +562,46 @@ a:hover {
   border-radius: 10px;
 }
 
+/* Data Fiscal (ARCA): el logo con su QR, como lo da ARCA */
+.pie .data-fiscal {
+  display: inline-flex;
+  border-radius: 4px;
+}
+
+.pie .data-fiscal img {
+  display: block;
+  width: 60px;
+  height: auto;
+}
+
+/* Los enlaces a las páginas legales, en una fila propia al final del pie */
+.pie-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  flex-basis: 100%;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pie-enlaces a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #c3ccc6;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pie-enlaces a:hover {
+  color: #ffffff;
+}
+
 /* ---------- Pantallas anchas ---------- */
 @media (min-width: 760px) {
   .portada {
-    padding: 56px 0 88px;
+    padding: 56px 0 32px;
   }
 
   .portada-grilla {
@@ -675,4 +736,334 @@ a:hover {
   margin: 16px 0 0 !important;
   color: var(--texto-secundario);
   font-size: 13px;
+}
+
+/* ---------- Textos legales (terminos/, privacidad/, eliminar-cuenta/) ---------- */
+.cabecera-legal {
+  background: var(--verde);
+  color: #ffffff;
+  padding: 28px 0 32px;
+}
+
+.cabecera-legal h1 {
+  margin: 28px 0 6px;
+  font-family: var(--titulos);
+  font-weight: 800;
+  font-size: clamp(34px, 6vw, 52px);
+  letter-spacing: -1px;
+  line-height: 1.05;
+}
+
+.cabecera-legal p {
+  margin: 0;
+  color: var(--texto-sobre-verde);
+  font-size: 15px;
+}
+
+.documento {
+  max-width: 760px;
+  margin: 32px auto 0;
+  background: var(--superficie);
+  border-radius: 22px;
+  padding: 28px 22px 36px;
+  box-shadow: 0 18px 40px rgba(23, 33, 27, 0.06);
+  overflow-wrap: break-word;
+}
+
+.documento section {
+  scroll-margin-top: 16px;
+  padding-top: 28px;
+  border-top: 1px solid var(--borde);
+  margin-top: 28px;
+}
+
+.documento h2 {
+  margin: 0 0 12px;
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.documento p,
+.documento li {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.documento p {
+  margin: 0 0 12px;
+}
+
+.documento ul,
+.documento ol {
+  margin: 0 0 12px;
+  padding-left: 22px;
+}
+
+.documento li + li {
+  margin-top: 8px;
+}
+
+.resumen {
+  background: var(--verde-claro);
+  border-radius: 16px;
+  padding: 20px 22px 10px;
+}
+
+.resumen h2 {
+  font-size: 19px;
+  color: var(--verde-oscuro);
+}
+
+.indice {
+  margin-top: 24px;
+}
+
+.indice h2 {
+  font-size: 19px;
+}
+
+.indice ol {
+  columns: 2 220px;
+  column-gap: 32px;
+}
+
+.indice li {
+  break-inside: avoid;
+}
+
+.indice li + li {
+  margin-top: 4px;
+}
+
+@media (min-width: 760px) {
+  .documento {
+    padding: 40px 48px 48px;
+  }
+}
+
+/* Pantallas anchas: los textos con índice (términos y privacidad) usan todo el ancho, con el
+   índice fijo a la izquierda; las páginas cortas, una tarjeta más ancha */
+@media (min-width: 1100px) {
+  .documento:has(> .indice) {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    column-gap: 56px;
+    align-items: start;
+    max-width: none;
+    padding: 48px 56px 56px;
+  }
+
+  .documento:has(> .indice) > * {
+    grid-column: 2;
+  }
+
+  .documento > .indice {
+    grid-column: 1;
+    grid-row: 1 / span 60;
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    margin-top: 0;
+    padding-right: 24px;
+    border-right: 1px solid var(--borde);
+  }
+
+  .documento > .indice h2 {
+    font-size: 13px;
+    font-family: var(--cuerpo);
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--texto-secundario);
+  }
+
+  .documento > .indice ol {
+    columns: auto;
+    padding-left: 20px;
+  }
+
+  .documento > .indice li {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--texto-secundario);
+  }
+
+  .documento > .indice li + li {
+    margin-top: 10px;
+  }
+
+  .documento > .indice a {
+    color: var(--texto);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .documento > .indice a:hover {
+    color: var(--verde);
+    text-decoration: underline;
+  }
+
+  .documento:not(:has(> .indice)) {
+    max-width: 920px;
+    padding: 48px 56px 56px;
+  }
+
+  /* El título, alineado con esa tarjeta */
+  body:not(:has(.indice)) .cabecera-legal .contenedor {
+    max-width: 960px;
+  }
+
+  .documento .formulario {
+    max-width: 560px;
+  }
+}
+
+.nota-legal {
+  padding: 14px 16px;
+  border-left: 4px solid var(--verde);
+  background: var(--fondo);
+  border-radius: 0 12px 12px 0;
+  color: var(--texto-secundario);
+  font-size: 14px !important;
+}
+
+/* Eliminar cuenta: qué se borra y qué queda */
+.dos-columnas {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.cuadro {
+  border-radius: 16px;
+  padding: 16px 18px 6px;
+}
+
+.cuadro h3 {
+  margin: 0 0 8px;
+  font-family: var(--titulos);
+  font-size: 18px;
+}
+
+.cuadro-borra {
+  background: #fbe9e2;
+}
+
+.cuadro-borra h3 {
+  color: var(--terracota-oscuro);
+}
+
+.cuadro-queda {
+  background: var(--verde-claro);
+}
+
+.cuadro-queda h3 {
+  color: var(--verde-oscuro);
+}
+
+@media (min-width: 640px) {
+  .dos-columnas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Botón de arrepentimiento: formulario y código */
+[hidden] {
+  display: none !important;
+}
+
+.formulario {
+  display: grid;
+  gap: 16px;
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.campo .opcional {
+  color: var(--texto-secundario);
+  font-weight: 400;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1.5px solid #c9cfc8;
+  border-radius: 12px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: 16px;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: 3px solid var(--verde-claro);
+  border-color: var(--verde);
+}
+
+.documento .ayuda {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+.trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+button.boton {
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.boton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.listo {
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--verde-claro);
+  text-align: center;
+}
+
+.listo h3 {
+  margin: 0 0 8px;
+  font-family: var(--titulos);
+  font-size: 22px;
+  color: var(--verde-oscuro);
+}
+
+.documento .codigo {
+  margin: 4px 0 6px;
+  font-family: var(--titulos);
+  font-weight: 800;
+  font-size: 34px;
+  letter-spacing: 2px;
+  color: var(--verde-oscuro);
 }

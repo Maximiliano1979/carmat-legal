@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es-AR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Botón de arrepentimiento · CarMat</title>
+  <meta name="description" content="Pedí la revocación de tu compra en CarMat, sin cuenta ni inicio de sesión." />
+  <meta name="theme-color" content="#1F5C3F" />
+  <link rel="icon" href="../simbolo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="../estilos.css" />
+</head>
+
+<body>
+  <header class="cabecera-legal">
+    <div class="contenedor">
+      <a class="marca" href="../">
+        <img src="../simbolo.svg" alt="" width="48" height="48" />
+        <span>CarMat</span>
+      </a>
+      <h1>Botón de arrepentimiento</h1>
+      <p>App CarMat · Mercado de barrio en Mar del Plata</p>
+    </div>
+  </header>
+  <div class="toldo" aria-hidden="true"></div>
+
+  <main class="contenedor">
+    <article class="documento">
+      <section id="que-es">
+        <p>
+          Si compraste en la app CarMat, podés arrepentirte de tu compra
+          dentro de los <strong>10 días corridos</strong> desde que recibiste
+          o retiraste el pedido, sin explicar motivos y sin costo. No
+          necesitás tener cuenta ni iniciar sesión.
+        </p>
+        <ul>
+          <li>
+            Completá el formulario y te mostramos el
+            <strong>código de tu solicitud</strong>. Guardalo.
+          </li>
+          <li>
+            Te contactamos para coordinar la devolución de los productos, que
+            tienen que estar sin uso y con su envase cerrado.
+          </li>
+          <li>
+            Te reintegramos lo que pagaste por el mismo medio, dentro de los
+            <strong>5 días hábiles</strong>.
+          </li>
+        </ul>
+        <p>
+          No se aplica a productos perecederos (frutas, verduras, carnes,
+          lácteos, panificados frescos, refrigerados y congelados), a los
+          cortados o pesados a pedido, ni a los ya abiertos o consumidos.
+          Todos los detalles están en los
+          <a href="../terminos/#arrepentimiento">términos y condiciones</a>.
+        </p>
+      </section>
+
+      <section id="solicitud">
+        <h2>Tu solicitud</h2>
+
+        <form id="formulario" class="formulario" novalidate hidden>
+          <div class="campo">
+            <label for="nombre">Nombre y apellido</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required />
+          </div>
+          <div class="campo">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254"
+              required />
+          </div>
+          <div class="campo">
+            <label for="celular">Celular</label>
+            <input id="celular" name="celular" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"
+              placeholder="Ej.: 223 555-1234" required />
+          </div>
+          <div class="campo">
+            <label for="pedido">Número de pedido
+              <span class="opcional">(opcional)</span></label>
+            <input id="pedido" name="pedido" type="text" inputmode="numeric" maxlength="10" placeholder="Ej.: #0056"
+              aria-describedby="pedido-ayuda" />
+            <p id="pedido-ayuda" class="ayuda">
+              Lo ves en la app, en Mis pedidos.
+            </p>
+          </div>
+          <div class="campo">
+            <label for="detalle">¿Algo más que quieras contarnos?
+              <span class="opcional">(opcional)</span></label>
+            <textarea id="detalle" name="detalle" rows="3" maxlength="500"
+              placeholder="Por ejemplo, qué productos querés devolver."></textarea>
+          </div>
+          <!-- Campo trampa: una persona no lo ve; si un robot lo completa, la solicitud se descarta -->
+          <div class="trampa" aria-hidden="true">
+            <label for="sitio_web">No completar</label>
+            <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <p id="error" class="puente-aviso" role="alert" hidden></p>
+          <button id="enviar" class="boton boton-ancho" type="submit">
+            Enviar solicitud
+          </button>
+          <p class="puente-nota">
+            Usamos estos datos solo para responder tu solicitud, como explica
+            la <a href="../privacidad/">política de privacidad</a>.
+          </p>
+        </form>
+
+        <div id="listo" class="listo" role="status" tabindex="-1" hidden>
+          <h3>Recibimos tu solicitud</h3>
+          <p>Tu código es</p>
+          <p id="codigo" class="codigo"></p>
+          <p id="fecha" class="ayuda"></p>
+          <p>
+            <strong>Guardalo</strong> (anotalo o sacale una captura). Te vamos
+            a contactar por email o por teléfono dentro de las 24 horas para
+            coordinar la devolución.
+          </p>
+        </div>
+
+        <p id="sin-formulario" class="nota-legal" hidden>
+          Por ahora, pedilo escribiendo a
+          <a href="mailto:carmat.avisos@gmail.com">carmat.avisos@gmail.com</a>
+          o llamando al <a href="tel:+5492266539143">2266 53-9143</a>, con tu
+          nombre y el número de pedido. Dentro de las 24 horas te damos el
+          código de tu solicitud.
+        </p>
+      </section>
+
+      <section id="otros-medios">
+        <h2>También por email o teléfono</h2>
+        <p>
+          Si preferís, escribinos a
+          <a href="mailto:carmat.avisos@gmail.com">carmat.avisos@gmail.com</a>
+          o llamanos al <a href="tel:+5492266539143">2266 53-9143</a>, de
+          lunes a sábado de 9 a 13 h y de 17 a 21 h.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <a class="marca" href="../">
+        <img src="../simbolo.svg" alt="" width="36" height="36" />
+        <span>CarMat</span>
+      </a>
+      <span>Carla Vanesa Cano · CUIT 27-30799883-7 · Ituzaingó 4758, Mar del
+        Plata, Buenos Aires</span>
+      <!-- E19-T10: Data Fiscal (ARCA, F.960/D), obligatorio en la página principal -->
+      <a class="data-fiscal" href="http://qr.afip.gob.ar/?qr=10UkXYqy4yk3sde2ZRhjhQ" target="_F960AFIPInfo"
+        rel="noopener">
+        <img src="https://www.arca.gob.ar/images/f960/DATAWEB.jpg"
+          alt="Data Fiscal: datos fiscales del comercio en ARCA" width="60" height="82" />
+      </a>
+      <nav class="pie-enlaces" aria-label="Información legal">
+        <a href="../terminos/">Términos y condiciones</a>
+        <a href="../privacidad/">Política de privacidad</a>
+        <a href="../eliminar-cuenta/">Eliminar mi cuenta</a>
+        <a href="../arrepentimiento/">Botón de arrepentimiento</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // E19-T07 (D95): manda la solicitud a la Edge Function «arrepentimiento» de la base de
+    // cada app y muestra el código. La app abre esta página con ?app=dev (o prueba);
+    // sin eso es la app publicada. Una app sin dirección todavía muestra el email y el teléfono.
+    (function () {
+      var FUNCIONES = {
+        dev: "https://sbknqthzyhvthurwbwtk.supabase.co/functions/v1/arrepentimiento",
+        prueba: null,
+        produccion: null,
+      };
+      var parametros = new URLSearchParams(location.search);
+      var direccion = FUNCIONES[parametros.get("app") || "produccion"];
+
+      var formulario = document.getElementById("formulario");
+      var error = document.getElementById("error");
+      var enviar = document.getElementById("enviar");
+
+      if (!direccion) {
+        document.getElementById("sin-formulario").hidden = false;
+        return;
+      }
+      formulario.hidden = false;
+
+      function mostrarError(texto, campo) {
+        error.textContent = texto;
+        error.hidden = false;
+        if (campo) {
+          campo.focus();
+        }
+      }
+
+      var GENERAL =
+        "No pudimos enviar tu solicitud. Probá de nuevo en unos minutos, o escribinos o llamanos.";
+
+      function fallo(texto) {
+        mostrarError(texto);
+        enviar.disabled = false;
+        enviar.textContent = "Enviar solicitud";
+      }
+
+      formulario.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        error.hidden = true;
+
+        var datos = {
+          nombre: formulario.nombre.value.trim(),
+          email: formulario.email.value.trim(),
+          celular: formulario.celular.value.trim(),
+          pedido: formulario.pedido.value.trim(),
+          detalle: formulario.detalle.value.trim(),
+          sitio_web: formulario.sitio_web.value,
+        };
+
+        if (datos.nombre.length < 2) {
+          return mostrarError(
+            "Escribí tu nombre y apellido.",
+            formulario.nombre,
+          );
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.email)) {
+          return mostrarError(
+            "Revisá el email: tiene que ser como nombre@ejemplo.com.",
+            formulario.email,
+          );
+        }
+        var digitos = datos.celular.replace(/\D/g, "");
+        if (digitos.length < 8 || digitos.length > 15) {
+          return mostrarError(
+            "Revisá el celular: escribilo con la característica, por ejemplo 223 555-1234.",
+            formulario.celular,
+          );
+        }
+        if (datos.pedido !== "" && !/^#?\d{1,9}$/.test(datos.pedido)) {
+          return mostrarError(
+            "El número de pedido son solo números, por ejemplo #0056. Si no lo sabés, dejalo vacío.",
+            formulario.pedido,
+          );
+        }
+
+        enviar.disabled = true;
+        enviar.textContent = "Enviando…";
+
+        fetch(direccion, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(datos),
+        })
+          .then(function (respuesta) {
+            return respuesta.json().then(function (cuerpo) {
+              return { estado: respuesta.status, cuerpo: cuerpo };
+            });
+          })
+          .then(function (r) {
+            if (r.estado === 200 && r.cuerpo.codigo) {
+              document.getElementById("codigo").textContent = r.cuerpo.codigo;
+              document.getElementById("fecha").textContent =
+                "Enviada el " +
+                new Date(r.cuerpo.creado_en).toLocaleString("es-AR", {
+                  dateStyle: "long",
+                  timeStyle: "short",
+                  hourCycle: "h23",
+                  timeZone: "America/Argentina/Buenos_Aires",
+                }) +
+                " h";
+              formulario.hidden = true;
+              var listo = document.getElementById("listo");
+              listo.hidden = false;
+              listo.focus();
+              return;
+            }
+            if (r.estado === 429) {
+              return fallo(
+                "Ya recibimos varias solicitudes con este email. Si necesitás algo más, escribinos o llamanos.",
+              );
+            }
+            if (r.estado === 400) {
+              return fallo("Revisá los datos: algo no está bien escrito.");
+            }
+            fallo(GENERAL);
+          })
+          .catch(function () {
+            // Sin internet o el servidor no respondió
+            fallo(GENERAL);
+          });
+      });
+    })();
+  </script>
+</body>
+
+</html>
