@@ -72,7 +72,8 @@
         return;
       }
 
-      var ruta = 'pedidos/' + pedido;
+      // La entrada pedido/ de la app espera a tener sesión y lleva a la pantalla de cada rol
+      var ruta = 'pedido/' + pedido;
       var enlace;
       if (/android/i.test(navigator.userAgent)) {
         // Si la app no está, Android vuelve a esta página con sin_app=1
